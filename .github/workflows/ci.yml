@@ -90,6 +90,7 @@ jobs:
             --no-mariadb-socket
           bench --site test_site install-app erpnext petty_cash
           bench --site test_site set-config allow_tests true
+          bench --site test_site execute petty_cash.tests.ci_data.make
 
       - name: Run petty_cash tests
         working-directory: frappe-bench
