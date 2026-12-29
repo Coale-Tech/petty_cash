@@ -61,12 +61,40 @@
 		width: 50px;
 	}
 
+	th.pc-ip-config-col {
+		right: 0;
+		z-index: 4;
+		width: 50px;
+		min-width: 50px;
+		text-align: center;
+	}
+
 	.pc-ip-qty {
 		width: 80px;
 		border: none;
 		outline: none;
 		background: transparent;
 		color: var(--text-color);
+	}
+}
+
+.pc-ip-column {
+	display: flex;
+	align-items: center;
+	gap: var(--padding-sm);
+	margin-bottom: var(--padding-xs);
+
+	.pc-ip-grip {
+		cursor: grab;
+	}
+
+	.pc-ip-column-label {
+		flex: 1;
+	}
+
+	input {
+		width: 80px;
+		text-align: right;
 	}
 }
 

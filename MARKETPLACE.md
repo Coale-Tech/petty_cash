@@ -14,7 +14,7 @@ Every money movement is a native ERPNext voucher and the balance is the GL balan
 - Transactions, Journal Entries, Payments and Replenishments tabs with filters, paging and CSV export
 - **Petty Cash Custodian** role; limit a custodian to their own float with a User Permission on their Cost Center
 - **Customer Statement** report and print format: opening balance, running balance, ageing, issuer details and bank payment details
-- **Add Multiple Items** dialog on every ERPNext items table: search, stock filters, a quantity column per warehouse
+- **Add Multiple Items** dialog on every ERPNext items table: search, stock filters, stock per warehouse, columns that follow the document
 - Multi-company safe: a float's vouchers, accounts and cost centres must belong to one company
 
 ## How It Works

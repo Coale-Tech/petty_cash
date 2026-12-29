@@ -74,11 +74,17 @@ ERPNext v16.
 #### Add Multiple Items
 
 - The native **Add multiple** button under the items table of Quotation, Sales Order/Invoice, Delivery Note,
-  Supplier Quotation, Purchase Order/Receipt/Invoice, Material Request and Stock Entry opens a **Select
-  Items** dialog instead of the one-at-a-time link selector: search by Item Code / Item Name / Free Text (every
-  word must match), **Item in Stock** / **Zero Stock Only** filters, a resizable table with a column per leaf
-  warehouse of the company, list price and Total Qty, tick rows and set quantities, **Add Selected Items**,
-  double-click to add one row. Selections survive new searches. No second button, no Custom Field. BOM,
+  Supplier Quotation, Purchase Order/Receipt/Invoice, Material Request and Stock Entry (and a new one on Stock
+  Reconciliation, where **Counted Qty** starts blank to keep the current stock, accepts 0, and rows go in the
+  Default Warehouse) opens a **Select
+  Items** dialog instead of the one-at-a-time link selector: search by Item Code / Item Name / Free Text (code,
+  name, description, brand, barcode; every word must match, up to 200 rows shown), **Item in Stock** / **Zero Stock Only** filters, a resizable table whose columns follow the
+  document (stock per warehouse that holds any and Total Qty; Selling or Buying Price; Last Purchase Rate
+  when buying; Current Qty and Valuation Rate of the counted warehouse on a reconciliation), tick rows and
+  set quantities, **Add Selected Items**,
+  double-click to add one row. The gear in the table header configures columns like a child table: remove,
+  reorder, set widths, add any Item field, reset to default; saved per user and doctype.
+  Selections survive new searches. No second button, no Custom Field. BOM,
   Opportunity and Blanket Order keep the native selector.
 - Sales Invoice and Delivery Note refuse items with no stock (skipped items are listed), and pick the warehouse
   with the most stock. Existing rows for the same item get their quantity increased.

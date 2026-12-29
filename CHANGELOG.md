@@ -5,6 +5,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Add Multiple Items on **Stock Reconciliation**, with a Counted Qty that keeps the current stock when blank.
+- Configure Columns gear in the Add Multiple Items dialog: add, remove, reorder and resize columns, saved per user and document type.
+
+### Changed
+- Dialog columns follow the document: selling and buying prices, last purchase rate, and on a reconciliation the current quantity and valuation rate.
+- Only warehouses that hold stock get a column.
+- Free Text also searches brand and barcode, splits words on `/`, and shows up to 200 rows.
+
+### Fixed
+- Rows added from the dialog take the document's warehouses and dates, as **Add row** does.
+
 ## [0.1.0]
 
 ### Added

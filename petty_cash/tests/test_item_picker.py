@@ -54,7 +54,19 @@ class TestItemPicker(IntegrationTestCase):
 		(row,) = self.search(search=self.stocked)["items"]
 		self.assertEqual(row.total_qty, 5)
 		self.assertEqual(row.warehouse_qty[self.stocked_wh], 5)
-		self.assertEqual(row.warehouse_qty[self.empty_wh], 0)
+		self.assertEqual(row.warehouse_qty.get(self.empty_wh, 0), 0)
+
+	def test_only_warehouses_holding_stock_get_a_column(self):
+		empty = (
+			frappe.get_doc(
+				{"doctype": "Warehouse", "warehouse_name": PREFIX + "BARE", "company": self.company}
+			)
+			.insert()
+			.name
+		)
+		warehouses = self.search()["warehouses"]
+		self.assertIn(self.stocked_wh, warehouses)
+		self.assertNotIn(empty, warehouses)
 
 	def test_stock_filters_keep_services_out_of_the_shelf_question(self):
 		self.assertEqual(self.codes(in_stock_only=1), sorted([self.stocked, self.service]))
@@ -64,6 +76,19 @@ class TestItemPicker(IntegrationTestCase):
 		self.assertNotIn(self.not_for_sale, self.codes(doctype="Sales Invoice"))
 		self.assertIn(self.not_for_sale, self.codes(doctype="Material Request"))
 
+	def test_valuation_rate_is_only_given_to_a_stock_count(self):
+		frappe.db.set_value("Bin", {"item_code": self.stocked}, "valuation_rate", 12)
+		args = {"search": self.stocked, "warehouse": self.stocked_wh}
+		(row,) = self.search(doctype="Stock Reconciliation", **args)["items"]
+		self.assertEqual(row.warehouse_rate, 12)
+		(row,) = self.search(**args)["items"]
+		self.assertIsNone(row.warehouse_rate)
+
+	def test_stock_count_only_offers_stock_items(self):
+		codes = self.codes(doctype="Stock Reconciliation")
+		self.assertIn(self.stocked, codes)
+		self.assertNotIn(self.service, codes)
+
 	def test_search_by_narrows_to_the_chosen_column(self):
 		# "PC-PICKER-" is in every code and in no name
 		self.assertEqual(self.codes(search_by="item_name"), [])
@@ -72,6 +97,20 @@ class TestItemPicker(IntegrationTestCase):
 	def test_every_word_must_match(self):
 		self.assertEqual(self.codes(search="picker stocked"), [self.stocked])
 		self.assertEqual(self.codes(search="picker nonesuch"), [])
+
+	def test_free_text_reads_description_and_splits_on_slash(self):
+		frappe.db.set_value("Item", self.empty, "description", "Fits Boxer BM150 rear wheel")
+		self.assertEqual(self.codes(search="boxer/bm150"), [self.empty])
+		self.assertEqual(self.codes(search="boxer", search_by="item_name"), [])
+
+	def test_chosen_columns_are_returned_and_unknown_names_ignored(self):
+		(row,) = self.search(search=self.stocked, fields='["item_group", "nonesuch", "item_code", "1); --"]')[
+			"items"
+		]
+		self.assertTrue(row.item_group)
+		self.assertEqual(row.item_code, self.stocked)
+		self.assertNotIn("nonesuch", row)
+		self.assertNotIn("1); --", row)
 
 	def test_total_counts_every_match_not_one_page(self):
 		result = self.search(page_length=1)
