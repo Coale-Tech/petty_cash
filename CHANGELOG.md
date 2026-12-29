@@ -16,6 +16,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 - Rows added from the dialog take the document's warehouses and dates, as **Add row** does.
+- Printing the **Customer Statement** from the print view uses the Chrome PDF generator, not wkhtmltopdf.
 
 ## [0.1.0]
 

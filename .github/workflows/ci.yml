@@ -54,7 +54,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            libcups2-dev libmariadb-dev wkhtmltopdf
+            libcups2-dev libmariadb-dev
           sudo npm install -g yarn
           pip install frappe-bench
 
@@ -68,7 +68,9 @@ jobs:
           bench init --skip-redis-config-generation --frappe-branch version-16 frappe-bench
           cd frappe-bench
           bench get-app --branch version-16 erpnext
-          bench get-app ../apps/petty_cash
+          # Absolute: bench clones from inside frappe-bench/apps.
+          bench get-app "$GITHUB_WORKSPACE/apps/petty_cash"
+          bench setup-chrome
 
       - name: Configure bench for CI
         working-directory: frappe-bench
